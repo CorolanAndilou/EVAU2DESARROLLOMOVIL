@@ -133,6 +133,7 @@ export class TaskService {
 /**
  * Comprueba la estructura de una tarea almacenada.
  */
+
 private isValidTask(value: unknown): value is Task {
 
   if (typeof value !== 'object' || value === null) {
@@ -148,6 +149,15 @@ private isValidTask(value: unknown): value is Task {
     task['userId'].length > 0 &&
     typeof task['title'] === 'string' &&
     typeof task['description'] === 'string' &&
+
+    // Valida la ciudad, si existe.
+    (
+      task['city'] === undefined ||
+      (
+        typeof task['city'] === 'string' &&
+        task['city'].trim().length > 0
+      )
+    ) &&
 
     // Valida la fecha de creación, si existe.
     (
@@ -177,6 +187,7 @@ private isValidTask(value: unknown): value is Task {
     )
   );
 }
+
   /**
    * Guarda la colección completa de tareas.
    */
