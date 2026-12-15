@@ -135,12 +135,17 @@
               </p>
             }
 
-            <!-- Muestra las coordenadas GPS o indica que no están disponibles. -->
-            @if (task.latitude !== undefined && task.longitude !== undefined) {
+            <!-- Muestra la ciudad y las coordenadas disponibles. -->
+            @if (task.city || (task.latitude !== undefined && task.longitude !== undefined)) {
             <p class="task-location">
               <ion-icon name="location-outline"></ion-icon>
+
+              @if (task.city) {
+              Ubicación: {{ task.city }}
+              } @else {
               Ubicación: {{ task.latitude | number:'1.5-5' }},
               {{ task.longitude | number:'1.5-5' }}
+              }
             </p>
             } @else {
             <p class="task-location">
@@ -152,7 +157,7 @@
             @if (taskImages[task.id]) {
               <img [src]="taskImages[task.id]" alt="Imagen de la tarea" class="task-image"/>
             }
-                    
+
           </ion-label>
 
           <!-- Abre la tarea en el formulario de edición. -->

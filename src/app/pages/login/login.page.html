@@ -1,38 +1,73 @@
+<ion-content class="ion-padding login-page">
 
-<ion-content class="ion-padding">
+  <div class="login-container">
 
-  <h1>Iniciar sesión</h1>
+    <div class="login-header">
+      <img src="assets/logo.png" alt="Logo de la aplicación" class="app-logo"/>
+    </div>
 
-  <ion-item>
-    <ion-label position="stacked">Correo electrónico</ion-label>
-    <ion-input
-      type="email"
-      [(ngModel)]="email"
-      placeholder="Ingresa tu correo">
-    </ion-input>
-  </ion-item>
+    <div class="login-card">
 
-  <ion-item>
-    <ion-label position="stacked">Contraseña</ion-label>
-    <ion-input
-      type="password"
-      [(ngModel)]="password"
-      placeholder="Ingresa tu contraseña">
-    </ion-input>
-  </ion-item>
+      <h2>Iniciar sesión</h2>
+      <p class="form-description">
+        Ingresa tus datos para acceder a tu cuenta.
+      </p>
 
-  <ion-button expand="block" (click)="login()">
-    Iniciar sesión
-  </ion-button>
+      <ion-item class="input-item" lines="none">
+        <ion-label position="stacked">
+          Correo electrónico
+        </ion-label>
 
-  @if (errorMessage) {
-    <p style="color: var(--ion-color-danger);">
-      {{ errorMessage }}
+        <ion-input
+          type="email"
+          [(ngModel)]="email"
+          placeholder="ejemplo@correo.com"
+          autocomplete="email"
+          inputmode="email">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" lines="none">
+        <ion-label position="stacked">
+          Contraseña
+        </ion-label>
+
+        <ion-input
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        class="login-button"
+        (click)="login()"
+        [disabled]="isLoading">
+
+        {{ isLoading ? 'Ingresando...' : 'Iniciar sesión' }}
+
+      </ion-button>
+
+      <div class="register-section">
+        <p>¿Todavía no tienes una cuenta?</p>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          (click)="goToRegister()"
+          [disabled]="isLoading">
+          Crear una cuenta
+        </ion-button>
+      </div>
+
+    </div>
+
+    <p class="login-footer">
+      EVAU2 · Gestión de tareas
     </p>
-  }
 
-  <ion-button expand="block" fill="clear" (click)="goToRegister()">
-    Crear una cuenta
-  </ion-button>
+  </div>
 
 </ion-content>

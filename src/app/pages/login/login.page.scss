@@ -1,0 +1,136 @@
+.login-page {
+  --background: var(--app-background);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 8px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 28px;
+
+  h1 {
+    color: var(--ion-text-color);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 16px 0 6px;
+  }
+
+  p {
+    color: var(--app-muted);
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.login-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: #f9e2eb;
+  color: var(--ion-color-primary);
+
+  ion-icon {
+    font-size: 38px;
+  }
+}
+
+.login-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  padding: 26px 22px;
+  box-shadow: var(--app-shadow);
+
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--ion-text-color);
+  }
+}
+
+.form-description {
+  font-size: 13px;
+  color: var(--app-muted);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.input-item {
+  --background: #fffafd;
+  --border-color: var(--app-border);
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  margin-bottom: 17px;
+
+  ion-label {
+    color: var(--ion-text-color);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  ion-input {
+    --padding-top: 10px;
+    --padding-bottom: 12px;
+    font-size: 14px;
+  }
+}
+
+.login-button {
+  margin: 26px 0 0;
+  height: 48px;
+  --border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  --box-shadow: 0 4px 10px rgba(214, 107, 145, 0.2);
+}
+
+.register-section {
+  text-align: center;
+  margin-top: 24px;
+
+  p {
+    color: var(--app-muted);
+    font-size: 13px;
+    margin: 0;
+  }
+
+  ion-button {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    --color: var(--ion-color-primary);
+  }
+}
+
+.login-footer {
+  text-align: center;
+  color: var(--app-muted);
+  font-size: 12px;
+  margin-top: 28px;
+}
+
+.app-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 16px;
+}

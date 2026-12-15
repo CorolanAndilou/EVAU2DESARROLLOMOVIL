@@ -1,57 +1,73 @@
+
 <ion-content class="ion-padding">
+  <div class="register-container">
 
-  <h1>Crear cuenta</h1>
+    <div class="register-header">
+      <ion-icon name="person-add-outline"></ion-icon>
+      <h1>Crear cuenta</h1>
+      <p>Completa tus datos para comenzar.</p>
+    </div>
 
-  <ion-item>
-    <ion-label position="stacked">Nombre</ion-label>
-    <ion-input
-      type="text"
-      [(ngModel)]="name"
-      placeholder="Ingresa tu nombre">
-    </ion-input>
-  </ion-item>
+    <div class="register-card">
 
-  <ion-item>
-    <ion-label position="stacked">Correo electrónico</ion-label>
-    <ion-input
-      type="email"
-      [(ngModel)]="email"
-      placeholder="Ingresa tu correo">
-    </ion-input>
-  </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="name"
+          placeholder="Ingresa tu nombre">
+        </ion-input>
+      </ion-item>
 
-  <ion-item>
-    <ion-label position="stacked">Contraseña</ion-label>
-    <ion-input
-      type="password"
-      [(ngModel)]="password"
-      placeholder="Crea una contraseña">
-    </ion-input>
-  </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Correo electrónico</ion-label>
+        <ion-input
+          type="email"
+          [(ngModel)]="email"
+          placeholder="Ingresa tu correo">
+        </ion-input>
+      </ion-item>
 
-  <ion-item>
-    <ion-label position="stacked">Confirmar contraseña</ion-label>
-    <ion-input
-      type="password"
-      [(ngModel)]="confirmPassword"
-      placeholder="Repite tu contraseña">
-    </ion-input>
-  </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Crea una contraseña">
+        </ion-input>
+      </ion-item>
 
-  <ion-button expand="block" (click)="register()">
-    Registrarse
-  </ion-button>
+      <ion-item>
+        <ion-label position="stacked">Confirmar contraseña</ion-label>
+        <ion-input
+          type="password"
+          [(ngModel)]="confirmPassword"
+          placeholder="Repite tu contraseña">
+        </ion-input>
+      </ion-item>
 
-  @if (errorMessage) {
-    <p>{{ errorMessage }}</p>
-  }
+      <ion-button
+        expand="block"
+        (click)="register()"
+        [disabled]="isLoading">
 
-  @if (successMessage) {
-    <p>{{ successMessage }}</p>
-  }
+        {{ isLoading ? 'Creando cuenta...' : 'Registrarse' }}
 
-  <ion-button expand="block" fill="clear" (click)="goToLogin()">
-    Volver al inicio de sesión
-  </ion-button>
+      </ion-button>
 
+    </div>
+
+    <div class="register-footer">
+      <p>¿Ya tienes una cuenta?</p>
+
+      <ion-button
+        expand="block"
+        fill="clear"
+        (click)="goToLogin()"
+        [disabled]="isLoading">
+        Volver al inicio de sesión
+      </ion-button>
+    </div>
+
+  </div>
 </ion-content>

@@ -298,6 +298,7 @@ export class HomePage {
         // Guarda las coordenadas si están disponibles.
         latitude: location?.latitude,
         longitude: location?.longitude,
+        city: location?.city,
       };
       await this.taskService.addTask(newTask);
     }

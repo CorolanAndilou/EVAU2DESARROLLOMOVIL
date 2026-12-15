@@ -1,14 +1,14 @@
-
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
+  AlertController,
   IonContent,
   IonInput,
   IonButton,
   IonItem,
-  IonLabel,
+  IonLabel
 } from '@ionic/angular';
 
 import { AuthService } from '../../core/services/auth.service';
@@ -20,48 +20,82 @@ import { AuthService } from '../../core/services/auth.service';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
-    IonContent,
-    IonInput,
-    IonButton,
-    IonItem,
-    IonLabel,
+  FormsModule,
+  IonContent,
+  IonInput,
+  IonButton,
+  IonItem,
+  IonLabel,
   ],
 })
 export class LoginPage {
-  // Inyección de los servicios y dependencias necesarios.
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly alertController = inject(AlertController);
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
   email = '';
   password = '';
-  errorMessage = '';
+  isLoading = false;
 
-  // Limpia los datos cada vez que se ingresa a esta pantalla.
   ionViewWillEnter(): void {
     this.email = '';
     this.password = '';
-    this.errorMessage = '';
+    this.isLoading = false;
   }
 
-  // Comprueba las credenciales e inicia la sesión.
   async login(): Promise<void> {
-    this.errorMessage = '';
+    if (this.isLoading) return;
+
+    const email = this.email.trim();
+    const password = this.password;
+
+    if (!email || !password) {
+      await this.showAlert(
+        'Campos incompletos',
+        'Por favor, ingresa tu correo electrónico y contraseña.'
+      );
+      return;
+    }
+
+    this.isLoading = true;
 
     try {
-      await this.authService.login(this.email, this.password);
-
+      await this.authService.login(email, password);
       await this.router.navigate(['/home']);
     } catch (error) {
-      this.errorMessage =
+      const message =
         error instanceof Error
           ? error.message
-          : 'No fue posible iniciar sesión.';
+          : 'No fue posible iniciar sesión. Inténtalo nuevamente.';
+
+      await this.showAlert('No se pudo iniciar sesión', message);
+    } finally {
+        this.isLoading = false;
+        this.changeDetectorRef.detectChanges();
     }
   }
 
-  // Navega hacia el formulario de registro.
   goToRegister(): void {
-    void this.router.navigate(['/register']);
+    if (!this.isLoading) {
+      void this.router.navigate(['/register']);
+    }
   }
+
+private async showAlert(
+  header: string,
+  message: string
+): Promise<void> {
+  const alert = await this.alertController.create({
+    header,
+    message,
+    buttons: ['Aceptar'],
+    cssClass: 'app-alert',
+  });
+
+  await alert.present();
+
+  // Espera hasta que el usuario cierre la alerta.
+  await alert.onDidDismiss();
+}
 }

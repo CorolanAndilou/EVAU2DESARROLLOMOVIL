@@ -1,52 +1,59 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
 
-/* Core CSS required for Ionic components to work properly */
+/* =========================================
+   EVAU2 - ESTILOS GLOBALES
+   ========================================= */
+
+/* Ionic Core */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* =========================================
+   PALETA DE COLORES
+   ========================================= */
 
 :root {
-  // Colores de paleta
+  color-scheme: light;
+
+  --ion-background-color: #fff8fb;
+  --ion-background-color-rgb: 255, 248, 251;
+
+  --ion-text-color: #392b33;
+  --ion-text-color-rgb: 57, 43, 51;
+
   --ion-color-primary: #d66b91;
   --ion-color-primary-rgb: 214, 107, 145;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
   --ion-color-primary-shade: #bd5e7f;
   --ion-color-primary-tint: #df82a2;
+
+  --app-background: #fff8fb;
+  --app-surface: #ffffff;
+  --app-border: #f0dce5;
+  --app-muted: #927b87;
+
+  --app-success: #398b68;
+  --app-danger: #d94b65;
+
+  --app-radius: 16px;
+  --app-radius-small: 10px;
+
+  --app-shadow: 0 4px 16px rgba(90, 45, 65, 0.08);
 }
 
-// Componentes
+/* =========================================
+   COMPONENTES GLOBALES
+   ========================================= */
+
 .ion-color-primary {
   --ion-color-base: var(--ion-color-primary);
   --ion-color-base-rgb: var(--ion-color-primary-rgb);
@@ -54,4 +61,84 @@
   --ion-color-contrast-rgb: var(--ion-color-primary-contrast-rgb);
   --ion-color-shade: var(--ion-color-primary-shade);
   --ion-color-tint: var(--ion-color-primary-tint);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--app-background);
+  color: var(--ion-text-color);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+ion-content {
+  --background: var(--app-background);
+  --color: var(--ion-text-color);
+}
+
+ion-toolbar {
+  --background: var(--app-surface);
+  --color: var(--ion-text-color);
+}
+
+ion-card {
+  --background: var(--app-surface);
+  --color: var(--ion-text-color);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+}
+
+ion-button {
+  --border-radius: var(--app-radius-small);
+  font-weight: 600;
+}
+
+ion-item {
+  --background: var(--app-surface);
+  --color: var(--ion-text-color);
+  --border-color: var(--app-border);
+}
+
+ion-input,
+ion-textarea {
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--app-muted);
+}
+
+/* =========================================
+   ALERTAS
+   ========================================= */
+
+ion-alert {
+  --backdrop-opacity: 0.45;
+}
+
+.alert-wrapper {
+  border-radius: var(--app-radius) !important;
+}
+
+/* =========================================
+   UTILIDADES
+   ========================================= */
+
+.app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+}
+
+.text-muted {
+  color: var(--app-muted);
+}
+
+.text-success {
+  color: var(--app-success);
+}
+
+.text-danger {
+  color: var(--app-danger);
 }

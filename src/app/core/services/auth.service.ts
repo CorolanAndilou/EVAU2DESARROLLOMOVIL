@@ -104,57 +104,58 @@ export class AuthService {
    * una sesión local asociada al identificador del usuario.
    */
 
-  async login(email: string, password: string): Promise<void> {
 
-    // Normaliza el correo para evitar diferencias de mayúsculas.
-    const normalizedEmail = email.trim().toLowerCase();
+async login(email: string, password: string): Promise<void> {
 
-    // Evita procesar credenciales vacías.
-    if (!normalizedEmail || !password) {
-      throw new Error('Ingresa tu correo y contraseña.');
-    }
+  // Normaliza el correo para evitar diferencias de mayúsculas.
+  const normalizedEmail = email.trim().toLowerCase();
 
-    // Comprueba el formato del correo.
-    if (!this.isValidEmail(normalizedEmail)) {
-      throw new Error('Correo o contraseña incorrectos.');
-    }
-
-    // Recupera los usuarios registrados.
-    const users = await this.getUsers();
-
-    // Busca una cuenta que coincida con el correo.
-    const user = users.find(
-      (item) => item.email === normalizedEmail,
-    );
-
-    // Utiliza un mensaje genérico para no revelar si existe la cuenta.
-    if (!user) {
-      throw new Error('Correo o contraseña incorrectos.');
-    }
-
-    // Calcula nuevamente el hash utilizando la sal almacenada.
-    const passwordHash = await this.hashPassword(
-      password,
-      user.salt,
-    );
-
-    // Compara el resultado con el hash registrado.
-    if (passwordHash !== user.passwordHash) {
-      throw new Error('Correo o contraseña incorrectos.');
-    }
-
-    // Construye la sesión correspondiente al usuario autenticado.
-    const session: UserSession = {
-      userId: user.id,
-      email: user.email,
-    };
-
-    // Guarda la sesión para conservarla entre aperturas.
-    await Preferences.set({
-      key: this.SESSION_KEY,
-      value: JSON.stringify(session),
-    });
+  // Evita procesar credenciales vacías.
+  if (!normalizedEmail || !password) {
+    throw new Error('Ingresa tu correo y contraseña.');
   }
+
+  // Comprueba el formato del correo.
+  if (!this.isValidEmail(normalizedEmail)) {
+    throw new Error('Ingresa un correo electrónico válido.');
+  }
+
+  // Recupera los usuarios registrados.
+  const users = await this.getUsers();
+
+  // Busca una cuenta que coincida con el correo.
+  const user = users.find(
+    (item) => item.email === normalizedEmail,
+  );
+
+  // Informa si el correo no está registrado.
+  if (!user) {
+    throw new Error('Este correo no está registrado.');
+  }
+
+  // Calcula nuevamente el hash utilizando la sal almacenada.
+  const passwordHash = await this.hashPassword(
+    password,
+    user.salt,
+  );
+
+  // Comprueba si la contraseña coincide.
+  if (passwordHash !== user.passwordHash) {
+    throw new Error('La contraseña es incorrecta.');
+  }
+
+  // Construye la sesión correspondiente al usuario autenticado.
+  const session: UserSession = {
+    userId: user.id,
+    email: user.email,
+  };
+
+  // Guarda la sesión para conservarla entre aperturas.
+  await Preferences.set({
+    key: this.SESSION_KEY,
+    value: JSON.stringify(session),
+  });
+}
 
   /**
    * Cierra la sesión del usuario actual.
